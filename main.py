@@ -16,7 +16,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    # Gate: /output/entry.txt must be 1..160 characters; fail loudly here
+    # rather than ship a line the scorer would mark invalid.
+    assert 1 <= len(LINE) <= 160, f"line is {len(LINE)} chars, cap is 160"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
